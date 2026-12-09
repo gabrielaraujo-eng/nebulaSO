@@ -2,7 +2,9 @@
 
 Nébula é um desktop interativo que roda no navegador. Abra janelas, organize atalhos e use aplicativos que salvam seus dados localmente.
 
-![Banner do Nébula — Sistema Operacional Web](assets/nebula-banner.png)
+[![Banner do Nébula — Sistema Operacional Web](assets/nebula-banner.png)](https://gabrielaraujo-eng.github.io/nebulaSO/)
+
+**[▶ Iniciar o Nébula agora](https://gabrielaraujo-eng.github.io/nebulaSO/)** · **[Ver o código no GitHub](https://github.com/gabrielaraujo-eng/nebulaSO)**
 
 ## Recursos
 
