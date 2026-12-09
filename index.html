@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101322">
+  <meta name="description" content="Nébula é um desktop interativo feito em HTML, CSS e JavaScript puro.">
+  <title>Nébula — Sistema Operacional Web</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/interactjs@1.10.27/dist/interact.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="theme-dark" data-wallpaper="aurora">
+  <div id="boot-screen" class="boot-screen" aria-label="Iniciando Nébula">
+    <div class="boot-brand"><span class="orbit-mark" aria-hidden="true"><i></i></span><span>Nébula</span></div>
+    <p class="boot-caption">Seu espaço está sendo preparado</p>
+    <div class="boot-progress"><span></span></div>
+  </div>
+
+  <section id="lock-screen" class="lock-screen" hidden aria-label="Tela de bloqueio">
+    <div class="lock-content">
+      <div class="lock-time" id="lock-time">--:--</div>
+      <div class="lock-date" id="lock-date">Carregando data</div>
+      <div class="lock-hint">Clique ou pressione Enter para continuar</div>
+      <button class="button button-glass" id="unlock-button" type="button"><i data-lucide="arrow-up"></i> Desbloquear</button>
+    </div>
+    <div class="lock-footer"><span class="orbit-mark orbit-mark-small" aria-hidden="true"><i></i></span> Nébula OS</div>
+  </section>
+
+  <div id="shutdown-screen" class="shutdown-screen" hidden>
+    <div class="shutdown-card"><span class="orbit-mark" aria-hidden="true"><i></i></span><h1>Sessão encerrada</h1><p>Seu espaço está em pausa. Tudo salvo continua aqui.</p><button id="power-on-button" class="button button-primary" type="button"><i data-lucide="power"></i> Ligar novamente</button></div>
+  </div>
+
+  <div id="system-shell" class="system-shell" aria-hidden="true">
+    <header class="topbar">
+      <button class="topbar-brand" id="brand-button" type="button" aria-label="Abrir menu iniciar"><span class="orbit-mark orbit-mark-tiny" aria-hidden="true"><i></i></span><span>Nébula</span></button>
+      <div class="topbar-right">
+        <span class="session-indicator"><span class="status-dot"></span> Sessão local</span>
+        <button id="top-notifications" class="icon-button top-icon" type="button" aria-label="Notificações"><i data-lucide="bell"></i><span class="notification-dot" hidden></span></button>
+      </div>
+    </header>
+
+    <main id="workspace" class="workspace" tabindex="-1" aria-label="Área de trabalho">
+      <div id="desktop-icons" class="desktop-icons" aria-label="Aplicativos da área de trabalho"></div>
+      <div class="desktop-widget" aria-hidden="true">
+        <span class="widget-kicker">QUARTA-FEIRA · <span id="widget-date">--</span></span>
+        <strong>Um lugar para<br>as suas ideias.</strong>
+        <span class="widget-rule"></span>
+        <span class="widget-caption">Seu desktop, do seu jeito.</span>
+      </div>
+      <div id="window-layer" class="window-layer" aria-live="polite"></div>
+    </main>
+
+    <nav id="taskbar" class="taskbar" aria-label="Barra de tarefas">
+      <button id="start-button" class="taskbar-start" type="button" aria-label="Menu iniciar" aria-expanded="false"><span class="orbit-mark orbit-mark-tiny" aria-hidden="true"><i></i></span></button>
+      <div id="taskbar-pinned" class="taskbar-pinned" aria-label="Aplicativos fixados"></div>
+      <div id="taskbar-running" class="taskbar-running" aria-label="Aplicativos abertos"></div>
+      <div class="taskbar-spacer"></div>
+      <button id="quick-settings-button" class="quick-settings-button" type="button" aria-label="Configurações rápidas"><i data-lucide="wifi"></i><i data-lucide="volume-2"></i><i data-lucide="battery-full"></i></button>
+      <button id="taskbar-clock" class="taskbar-clock" type="button" aria-label="Data e hora"><span id="clock-time">--:--</span><span id="clock-date">--/--/----</span></button>
+      <button id="show-desktop" class="show-desktop" type="button" aria-label="Mostrar área de trabalho"></button>
+    </nav>
+
+    <section id="start-menu" class="start-menu floating-panel" hidden aria-label="Menu iniciar">
+      <div class="start-header"><div class="start-profile"><span class="profile-avatar"><i data-lucide="orbit"></i></span><div><strong>Nébula</strong><small>Seu espaço pessoal</small></div></div><button id="lock-button" class="icon-button" type="button" aria-label="Bloquear sessão"><i data-lucide="lock-keyhole"></i></button></div>
+      <label class="start-search"><i data-lucide="search"></i><input id="app-search" type="search" placeholder="Pesquisar aplicativos" autocomplete="off"><kbd>⌘ K</kbd></label>
+      <div class="start-section-head"><span>Fixados</span><button id="all-apps-button" class="text-button" type="button">Todos os aplicativos <i data-lucide="arrow-right"></i></button></div>
+      <div id="start-apps" class="start-apps"></div>
+      <div id="recent-apps-section" class="recent-section"><div class="start-section-head"><span>Recentes</span><span class="section-note">ABERTOS POR ÚLTIMO</span></div><div id="recent-apps" class="recent-apps"></div></div>
+      <div class="start-footer"><span><span class="status-dot"></span> Tudo atualizado</span><div><button id="restart-button" class="icon-button" type="button" aria-label="Reiniciar ambiente"><i data-lucide="rotate-cw"></i></button><button id="shutdown-button" class="icon-button" type="button" aria-label="Desligar"><i data-lucide="power"></i></button></div></div>
+    </section>
+
+    <section id="quick-panel" class="quick-panel floating-panel" hidden aria-label="Configurações rápidas"><div class="quick-panel-head"><strong>Controles rápidos</strong><button class="icon-button panel-close" type="button" aria-label="Fechar"><i data-lucide="x"></i></button></div><div class="quick-toggles"><button class="quick-toggle is-on" type="button" data-toggle="wifi"><i data-lucide="wifi"></i><span>Wi-Fi</span><small>Conectado</small></button><button class="quick-toggle is-on" type="button" data-toggle="bluetooth"><i data-lucide="bluetooth"></i><span>Bluetooth</span><small>Disponível</small></button><button class="quick-toggle" type="button" data-toggle="focus"><i data-lucide="moon-star"></i><span>Foco</span><small>Desativado</small></button></div><div class="quick-volume"><label for="quick-volume-range"><i data-lucide="volume-2"></i> Volume</label><input id="quick-volume-range" type="range" min="0" max="100" value="28"></div><button id="open-settings-from-quick" class="button button-subtle" type="button"><i data-lucide="settings-2"></i> Abrir configurações</button></section>
+
+    <section id="notification-panel" class="notification-panel floating-panel" hidden aria-label="Notificações"><div class="quick-panel-head"><strong>Notificações</strong><button id="clear-notifications" class="text-button" type="button">Limpar tudo</button></div><div id="notification-list" class="notification-list"><div class="empty-state compact"><span class="empty-icon"><i data-lucide="bell-off"></i></span><strong>Tudo em dia</strong><p>Suas notificações aparecerão aqui.</p></div></div></section>
+
+    <div id="context-menu" class="context-menu" role="menu" hidden></div>
+    <div id="dialog-root"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+  </div>
+</body>
+</html>
