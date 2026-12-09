@@ -17,7 +17,6 @@ O site não precisa de servidor ou banco: um servidor estático somente atende o
 - `js/file-system.js`: árvore fictícia persistente, operações e caminhos.
 - `js/applications/`: explorador, calculadora, configurações, bloco de notas, navegador fictício, gerenciador de tarefas e Arcade local. `games.js` coordena os seis modos; `games/snake.js`, `games/minesweeper.js` e `games/simon.js` implementam os novos jogos.
 - `assets/`: favicon e arte vetorial autoral de wallpaper, sem imagens externas necessárias à experiência inicial.
-- `public/manus-routes.json`: rota raiz servida pelo preview.
 
 ## Direção visual
 
