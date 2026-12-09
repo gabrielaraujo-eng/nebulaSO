@@ -2,6 +2,8 @@
 
 Nébula é um desktop interativo que roda no navegador. Abra janelas, organize atalhos e use aplicativos que salvam seus dados localmente.
 
+![Banner do Nébula — Sistema Operacional Web](assets/nebula-banner.png)
+
 ## Recursos
 
 - Desktop responsivo com menu iniciar, barra de tarefas, relógio, tela de inicialização, bloqueio e desligamento simulados.
